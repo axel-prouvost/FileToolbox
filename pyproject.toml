@@ -1,0 +1,74 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "file-manager"
+version = "0.1.0"
+description = "Outil de gestion de fichiers PDF et images (PNG/JPEG) avec découpe, fusion et conversion"
+authors = [
+    {name = "Équipe de développement", email = "dev@example.com"}
+]
+readme = "README.md"
+license = {file = "LICENSE.md"}
+requires-python = ">=3.8"
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: Other/Proprietary License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+]
+dependencies = [
+    "Pillow>=10.0.0",           # Manipulation d'images
+    "PyPDF2>=3.0.0",            # Manipulation de PDF
+    "reportlab>=4.0.0",         # Génération de PDF
+    "pypdf>=3.0.0",             # Alternative moderne à PyPDF2
+    "opencv-python>=4.8.0",     # Traitement d'images avancé
+    "numpy>=1.24.0",            # Calculs numériques
+    "openpyxl>=3.0.0",          # Manipulation de fichiers Excel
+    "pydantic>=2.0.0",          # Validation de données pour modèles complexes
+    "pathlib2>=2.3.7; python_version < '3.4'",  # Compatibilité pathlib
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0.0",            # Tests unitaires
+    "pytest-cov>=4.0.0",        # Couverture de tests
+    "black>=23.0.0",            # Formatage de code
+    "flake8>=6.0.0",            # Linting
+    "mypy>=1.0.0",              # Vérification de types
+    "pre-commit>=3.0.0",        # Hooks de pré-commit
+]
+
+[project.urls]
+Homepage = "https://github.com/your-org/file-manager"
+Repository = "https://github.com/your-org/file-manager.git"
+Issues = "https://github.com/your-org/file-manager/issues"
+
+[project.scripts]
+file-manager = "codes.__main__:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["codes*"]
+
+[tool.black]
+line-length = 88
+target-version = ['py38']
+
+[tool.mypy]
+python_version = "3.8"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
